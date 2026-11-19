@@ -16,6 +16,7 @@ export type GraffitiIconName =
   | "drink"
   | "plus"
   | "kids"
+  | "promo"
   // extras & toppings
   | "patty"
   | "crown"
@@ -142,6 +143,20 @@ const ART: Record<GraffitiIconName, Art> = {
       { d: "M9 44c.4 2.4 1 3 3.2 3.4-2.2.4-2.8 1-3.2 3.4-.4-2.4-1-3-3.2-3.4 2.2-.4 2.8-1 3.2-3.4Z", fill: CREAM },
     ],
     marks: [{ d: "M30 12L30 22", stroke: CREAM, width: 2.6 }],
+  },
+  // etiqueta de precio con %, para las promos
+  promo: {
+    shapes: [
+      { d: "M5 32L20 13L54 13Q59 13 59 18L59 46Q59 51 54 51L20 51Z", fill: YELLOW },
+      { d: c(18, 32, 3.5), fill: INK, inner: true },
+      { d: c(33, 24, 4), fill: RED, inner: true },
+      { d: c(47, 40, 4), fill: RED, inner: true },
+      { d: "M54 2c.6 3.6 1.6 4.6 5 5.2-3.4.6-4.4 1.6-5 5.2-.6-3.6-1.6-4.6-5-5.2 3.4-.6 4.4-1.6 5-5.2Z", fill: CREAM },
+    ],
+    marks: [
+      { d: "M48 21L32 43", stroke: RED, width: 3.6 },
+      { d: "M24 18L52 18", stroke: CREAM, width: 2.4 },
+    ],
   },
   // mini burger con carita, para el menú de peques
   kids: {

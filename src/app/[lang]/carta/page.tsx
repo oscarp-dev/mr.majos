@@ -6,6 +6,7 @@ import { SiteFooter } from "@/components/footer/site-footer";
 import { FeaturedDishCard } from "@/components/carta/featured-dish-card";
 import { MenuCategorySection } from "@/components/carta/menu-category-section";
 import { ToppingsGrid } from "@/components/carta/toppings-grid";
+import { PromosGrid } from "@/components/carta/promos-grid";
 import { CartaCategoryNav } from "@/components/carta/carta-category-nav";
 import { UnlimitedFriesStrip } from "@/components/promo/unlimited-fries-strip";
 import { FreeFriesBanner } from "@/components/promo/free-fries-banner";
@@ -25,13 +26,20 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function CartaPage() {
   const { lang, t, menu, href } = await getI18n();
 
+  // en la carta los entrantes van primero (antes del banner de patatas); el
+  // resto de categorías sigue en el orden de la carta impresa
+  const starters = menu.categories.find((category) => category.id === "entrantes");
+  const rest = menu.categories.filter((category) => category !== starters);
+  const categories = starters ? [starters, ...rest] : rest;
+
   const navCategories = [
-    ...menu.categories.map((category) => ({
+    ...categories.map((category) => ({
       id: category.id,
       label: category.shortTitle ?? category.title,
       icon: category.icon,
     })),
     { id: "extras", label: t.carta.extras, icon: "plus" as const },
+    { id: "promos", label: t.carta.promos, icon: "promo" as const },
   ];
 
   return (
@@ -78,6 +86,8 @@ export default async function CartaPage() {
           <CartaCategoryNav categories={navCategories} className="mt-8" />
 
           <div className="mt-10 flex flex-col gap-20 md:mt-14">
+            {starters && <MenuCategorySection category={starters} />}
+
             {/* patatas gratis y, justo debajo, el +1€ por patatas ilimitadas */}
             <div className="flex flex-col gap-8 md:gap-10">
               <FreeFriesBanner />
@@ -85,11 +95,12 @@ export default async function CartaPage() {
             </div>
             <FeaturedDishCard />
 
-            {menu.categories.map((category) => (
+            {rest.map((category) => (
               <MenuCategorySection key={category.id} category={category} />
             ))}
 
             <ToppingsGrid />
+            <PromosGrid />
           </div>
 
           <div className="mt-14 flex flex-col gap-2 rounded-2xl border border-dashed border-mr-cream/20 p-5 text-sm leading-relaxed text-mr-cream/60 md:flex-row md:items-center md:justify-between md:gap-8">
