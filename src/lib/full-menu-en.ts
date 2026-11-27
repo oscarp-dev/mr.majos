@@ -133,6 +133,12 @@ export const ITEMS_EN: Record<string, ItemEn> = {
   },
 
   // entrantes
+  "patatas-only-fans": {
+    description:
+      "Thin fries with fried pork crackling, crispy breaded chicken, Frankfurt sausage, Garlic Mayo sauce, spicy Chipotle sauce, melted American cheese sauce and dried parsley.",
+    tag: "NEW!",
+    footerLeft: "CRACKLING + CHICKEN + FRANKFURT",
+  },
   "majos-teques": {
     description:
       "6 fried sticks filled with melted cheese, served with our delicious Garlic Mayo sauce.",

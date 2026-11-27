@@ -14,6 +14,7 @@ export type GraffitiIconName =
   | "veggie"
   | "dessert"
   | "drink"
+  | "margarita"
   | "plus"
   | "kids"
   | "promo"
@@ -133,6 +134,22 @@ const ART: Record<GraffitiIconName, Art> = {
       { d: "M42 58L42 62Q44 65 46 62L46 57Z", fill: RED },
     ],
     marks: [{ d: "M21.5 26L23.5 52", stroke: CREAM, width: 2.6 }],
+  },
+  // copa de margarita frozen con borde de sal y rodaja de lima
+  margarita: {
+    shapes: [
+      { d: "M16 56Q16 50 32 50Q48 50 48 56Z", fill: CREAM },
+      { d: "M29.5 31L34.5 31L33.5 51L30.5 51Z", fill: CREAM },
+      { d: "M7 15L57 15Q51 31 36 33L28 33Q13 31 7 15Z", fill: FLESH },
+      { d: "M6 10L58 10L57 15.5L7 15.5Z", fill: CREAM },
+      { d: c(51, 10, 8.5), fill: FLESH },
+    ],
+    marks: [
+      { d: c(51, 10, 6.6), stroke: GREEN, width: 2.4 },
+      { d: "M51 10L51 5M51 10L55.3 12.5M51 10L46.7 12.5", stroke: INK, width: 1.6 },
+      { d: "M13 19Q17 26 24 28.5", stroke: CREAM, width: 2.6 },
+      { d: "M13 12.7h2M21 12.7h2M29 12.7h2M37 12.7h2", stroke: INK, width: 1.6 },
+    ],
   },
   plus: {
     shapes: [

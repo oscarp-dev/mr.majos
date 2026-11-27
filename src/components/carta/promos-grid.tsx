@@ -39,7 +39,7 @@ export async function PromosGrid() {
     },
     {
       id: "margaritas",
-      icon: "drink",
+      icon: "margarita",
       when: t.margaritas.eyebrow,
       title: `${t.margaritas.title} ${t.margaritas.frozen}`,
       deal: t.margaritas.deal,
