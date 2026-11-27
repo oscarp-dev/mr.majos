@@ -8,6 +8,7 @@ type ItemEn = {
   footerRight?: string;
   priceSuffix?: string;
   note?: string;
+  spotlight?: { badges: string[]; eyebrow: string; chips: string[]; footer: string };
 };
 
 type CategoryEn = { title: string; shortTitle?: string; description?: string };
@@ -138,6 +139,12 @@ export const ITEMS_EN: Record<string, ItemEn> = {
       "Thin fries with fried pork crackling, crispy breaded chicken, Frankfurt sausage, Garlic Mayo sauce, spicy Chipotle sauce, melted American cheese sauce and dried parsley.",
     tag: "NEW!",
     footerLeft: "CRACKLING + CHICKEN + FRANKFURT",
+    spotlight: {
+      badges: ["🔥 NEW!", "EXCLUSIVE CONTENT"],
+      eyebrow: "NEW AT MR. MAJO'S",
+      chips: ["Pork crackling", "Crispy chicken", "Frankfurt", "Chipotle"],
+      footer: "TO SHARE (OR NOT)",
+    },
   },
   "majos-teques": {
     description:

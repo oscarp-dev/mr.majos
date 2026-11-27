@@ -3,6 +3,7 @@ import { BurgerPhotoCard } from "./burger-photo-card";
 import { MenuItemCard } from "./menu-item-card";
 import { GraffitiIcon } from "@/components/decorative/graffiti-icon";
 import { DrinkGroups } from "./drink-groups";
+import { SpotlightCard } from "./spotlight-card";
 
 export function MenuCategorySection({ category }: { category: FullMenuCategory }) {
   const count = category.groups
@@ -36,7 +37,17 @@ export function MenuCategorySection({ category }: { category: FullMenuCategory }
       ) : (
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {category.items.map((item) =>
-            item.image ? (
+            item.spotlight && item.image ? (
+              <SpotlightCard
+                key={item.id}
+                id={item.id}
+                dish={{ ...item.spotlight, ...item, image: item.image }}
+                accent="red"
+                heading="h3"
+                wideImage={item.headroom}
+                className="sm:col-span-2 lg:col-span-3"
+              />
+            ) : item.image ? (
               <BurgerPhotoCard
                 key={item.id}
                 item={item}

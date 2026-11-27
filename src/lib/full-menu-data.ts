@@ -35,6 +35,19 @@ export type FullMenuItem = {
    * en marcos apaisados se recorta (por abajo, o según `imagePosition`) en vez de encajarse.
    */
   headroom?: boolean;
+  /**
+   * Plato destacado (novedades): en la carta sale a todo el ancho al principio
+   * de su categoría, con el mismo formato que la Sugar Daddy.
+   */
+  spotlight?: Spotlight;
+};
+
+/** Textos extra de la tarjeta grande de plato destacado. */
+export type Spotlight = {
+  badges: string[];
+  eyebrow: string;
+  chips: string[];
+  footer: string;
 };
 
 export type FullMenuCategory = {
@@ -291,6 +304,12 @@ export const FULL_MENU: FullMenuCategory[] = [
         image: "/images/carta/only-fans-patatas.webp",
         imagePosition: "center 50%",
         headroom: true,
+        spotlight: {
+          badges: ["🔥 ¡NOVEDAD!", "CONTENIDO EXCLUSIVO"],
+          eyebrow: "LO NUEVO DE MR. MAJO'S",
+          chips: ["Chicharrón", "Pollo crujiente", "Frankfurt", "Chipotle"],
+          footer: "PARA COMPARTIR (O NO)",
+        },
       },
       {
         id: "patatas-trifasicas-carta",
