@@ -123,7 +123,8 @@ export function MenuStreetList({ categories }: { categories: HomeCategory[] }) {
                 {t.menu.from(category.from)}
               </span>
               <Link
-                href={href(`/carta#${category.id}`)}
+                // la Sugar Daddy (#insignia) va justo encima de las Smash en la carta
+                href={href(`/carta#${category.id === "smash" ? "insignia" : category.id}`)}
                 className="font-tag group/more inline-flex items-center gap-2 text-sm tracking-wide text-mr-yellow transition-colors hover:text-mr-cream"
               >
                 {rest > 0

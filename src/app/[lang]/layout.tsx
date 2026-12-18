@@ -60,6 +60,9 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   return (
     <html
       lang={lang}
+      // el scroll suave es para las anclas (#menu…); al cambiar de página Next
+      // lo desactiva y la nueva página aparece ya arriba, sin "viaje" visible
+      data-scroll-behavior="smooth"
       className={`${anton.variable} ${spaceGrotesk.variable} ${dmSerif.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col overflow-x-clip bg-background text-foreground font-sans">

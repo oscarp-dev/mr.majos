@@ -37,6 +37,8 @@ export default async function CartaPage() {
       id: category.id,
       label: category.shortTitle ?? category.title,
       icon: category.icon,
+      // la Sugar Daddy (#insignia) va justo encima de las Smash: el botón salta a ella
+      anchor: category.id === "smash" ? "insignia" : undefined,
     })),
     { id: "extras", label: t.carta.extras, icon: "plus" as const },
     { id: "promos", label: t.carta.promos, icon: "promo" as const },

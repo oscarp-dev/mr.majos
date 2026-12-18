@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import { useEffect, useRef } from "react";
 import { SOCIAL_LINKS } from "@/lib/site-data";
@@ -48,11 +49,21 @@ function NavLinkHover({
   onClick: () => void;
   linkRef: (el: HTMLAnchorElement | null) => void;
 }) {
+  const pathname = usePathname();
+
   return (
     <Link
       ref={linkRef}
       href={href}
-      onClick={onClick}
+      onClick={() => {
+        // ya en esa página (p. ej. "Carta" desde la carta a media altura): Next
+        // no navega, así que volvemos arriba a mano y quitamos el #ancla
+        if (href === pathname) {
+          window.history.replaceState(window.history.state, "", href);
+          window.scrollTo({ top: 0, behavior: "instant" });
+        }
+        onClick();
+      }}
       className="font-display group/link-hover block border-b border-mr-black/10 py-3 text-[15vw] leading-[0.9] text-mr-black sm:text-[9vw] md:text-[6.5vw]"
     >
       <span className="sr-only">{label}</span>

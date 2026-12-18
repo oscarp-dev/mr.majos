@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import { cn } from "cn";
+import { PAPER } from "@/components/promo/unlimited-fries-section";
 import { ArrowRight, Clock } from "lucide-react";
 import { MENU_DEL_DIA, ORDER_LINKS } from "@/lib/site-data";
 import { SiteNav } from "@/components/nav/site-nav";
@@ -68,6 +69,20 @@ export default async function Home() {
               </span>
               <span className="mt-3 inline-flex -rotate-2 items-center rounded-full border-2 border-mr-black bg-mr-yellow px-4 py-1.5 font-tag text-[2.6vw] tracking-wide text-mr-black shadow-[0_3px_0_0_rgba(0,0,0,1)] sm:text-[1.8vw] md:text-sm">
                 {t.menuDelDia.combo}
+              </span>
+              <br />
+              {/* upgrade: ticket de papel compacto, como el póster de patatas */}
+              <span
+                style={{ backgroundColor: PAPER }}
+                className="mt-5 inline-flex rotate-1 items-stretch overflow-hidden rounded-lg border-2 border-mr-black font-tag text-[3vw] leading-none tracking-wide text-mr-black shadow-[3px_4px_0_0_rgba(0,0,0,1)] sm:text-[1.7vw] md:mt-6 md:text-base"
+              >
+                <span className="grid place-items-center border-r-2 border-dashed border-mr-black bg-mr-red px-2.5 pb-1 pt-1.5 font-display text-[1.6em] leading-[0.85] text-mr-cream md:px-3">
+                  +1€
+                </span>
+                <span className="flex items-center gap-2 px-3 py-2 md:px-4">
+                  {t.menuDelDia.friesUpgrade}
+                  <span aria-hidden="true">🍟</span>
+                </span>
               </span>
             </>
           }

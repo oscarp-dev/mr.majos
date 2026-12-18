@@ -65,7 +65,11 @@ export default function AnimatedBackground({
           onMouseLeave: () => handleSetActiveId(null),
         }
       : {
-          onClick: () => handleSetActiveId(id),
+          // keep the child's own onClick too
+          onClick: (event: unknown) => {
+            (child.props as { onClick?: (event: unknown) => void }).onClick?.(event);
+            handleSetActiveId(id);
+          },
         };
 
     return cloneElement(
